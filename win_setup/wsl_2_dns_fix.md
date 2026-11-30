@@ -3,7 +3,7 @@
 [Setup index](README.md) · Previous: [WSL installation](wsl_1_install.md) · Next: [uv setup](wsl_3_uv_setup.md)
 
 On Windows 11 22H2 or newer with updated WSL, start with the
-[`.wslconfig` profile](wsl_1_install.md#2-configure-wsl2-on-windows): NAT networking,
+[`.wslconfig` profile](wsl_1_install.md#2-configure-wsl2-on-windows): mirrored networking,
 DNS tunneling, and Windows proxy integration. Microsoft's
 [networking guide][networking] describes these features and their prerequisites.
 
@@ -168,7 +168,7 @@ Configuration changes apply when the WSL VM restarts; see Microsoft's
 
 Update WSL and inspect Microsoft's [known networking issues][troubleshooting].
 If the active mode is `mirrored` and the checks fail, compare it with the
-cookbook baseline: change only `networkingMode` to `nat` in your existing
+NAT fallback: change only `networkingMode` to `nat` in your existing
 `.wslconfig`, retaining `dnsTunneling=true` on supported Windows.
 Save work, close applications that could restart WSL, run `wsl --shutdown` in
 PowerShell, and reopen the distro. This stops all distributions. Repeat
@@ -182,11 +182,12 @@ not take effect, check for startup warnings and organization-managed
 NAT changes Windows/WSL addressing;
 consult the [networking guide][networking] for the relevant connection direction.
 
-Once the NAT baseline passes, try `networkingMode=mirrored` only if you need its
-features, such as Linux access to Windows-hosted services at `127.0.0.1`.
-Change only that key, restart WSL, and repeat the same checks. Return to the
-working NAT configuration if the comparison fails. Neither mode is guaranteed
-to work with every VPN or firewall configuration.
+The cookbook recommends `networkingMode=mirrored` for supported corporate
+setups. If you tested NAT as a fallback, compare both modes using the same
+checks and retain whichever works with your approved VPN, proxy and firewall
+configuration. Mirrored mode also supports features such as Linux access to
+Windows-hosted services at `127.0.0.1`. Neither mode is guaranteed to work
+with every VPN or firewall configuration.
 
 For older Windows versions without DNS tunneling, use Microsoft's documented
 VPN workaround only when needed, using the DNS servers supplied by your VPN or
