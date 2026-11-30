@@ -52,7 +52,7 @@ keys into its existing `[wsl2]` section. Use only one such section.
 ```ini
 [wsl2]
 defaultVhdSize=200GB
-networkingMode=nat
+networkingMode=mirrored
 dnsTunneling=true
 autoProxy=true
 ```
@@ -60,16 +60,19 @@ autoProxy=true
 | Setting | Effect |
 | --- | --- |
 | `defaultVhdSize=200GB` | Sets the default virtual capacity for newly created distribution disks. It does not allocate 200 GB immediately, shrink an existing disk, or reclaim deleted data. |
-| `networkingMode=nat` | Uses NAT networking as the cookbook's starting point. Verify connectivity and your VPN before considering a different mode. |
+| `networkingMode=mirrored` | Uses mirrored networking as the starting point for company VPN and proxy environments on supported Windows/WSL versions. Test your organization's VPN, DNS, proxy and firewall rules; compatibility is not guaranteed. |
 | `dnsTunneling=true` | Lets WSL resolve DNS through Windows. Existing `generateResolvConf=false` settings must be removed or changed; see the next guide. |
 | `autoProxy=true` | Imports Windows HTTP proxy information. It does not install certificates into Ubuntu, and PAC-only proxies may need client-specific configuration. |
 
-Keep NAT when it works. Mirrored mode is an optional alternative for features
-such as accessing Windows-hosted services from Linux at `127.0.0.1`; its
-compatibility depends on the VPN and network setup. Use the
-[network checks and mode comparison](wsl_2_dns_fix.md#3-if-wsl-has-no-network-or-mirrored-mode-fails-with-your-vpn)
-before adopting it. Microsoft's [networking guide][networking] explains the
-addressing and features of each mode.
+For a company proxy or VPN, start with mirrored mode and verify access to
+approved internal hosts and package registries. It can improve compatibility
+with Windows-hosted services and some VPN configurations, but does not
+bypass corporate network policies or guarantee that every VPN works. If the
+checks fail, temporarily change only `networkingMode` to `nat`, restart WSL,
+and compare results using the
+[network checks and mode comparison](wsl_2_dns_fix.md#3-if-wsl-has-no-network-or-mirrored-mode-fails-with-your-vpn).
+Use the mode validated for your machine and company network. Microsoft's
+[networking guide][networking] explains the addressing and features of each mode.
 
 The file applies to **all WSL2 distributions for this Windows user**. The 200 GB
 value is a per-disk creation default, not a combined Windows disk-space quota.
