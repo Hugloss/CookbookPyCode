@@ -28,9 +28,9 @@ There is currently **no general root README or single project `pyproject.toml`**
 4. Preserve reproducibility where possible: deterministic seeds, representative small synthetic fixtures, exact model ID/revision, package versions, platform/hardware notes and evaluation denominators. Mark non-deterministic GPU results and dependency-specific changes.
 5. Do not commit volatile Jupyter execution metadata, large cell outputs, hidden credentials, full downloaded datasets, temporary prompts or generated model weights. Use cleared/brief approved examples and external pointers for large content.
 6. **Privacy over convenience:** anonymization examples should use fictional data. An automatic PII detector is not proof that released content is anonymous; review for residual direct and indirect identifiers before publishing.
-7. **Legal and provenance:** source media/text/weights need explicit permission and attribution. A web URL or publicly readable sample is not automatically training/redistribution rights.
+7. Prefer fictional examples and ordinary public references for private learning. Check actual access restrictions and reuse applicable permission and attribution evidence. Resolve training, publication or redistribution conditions before the corresponding use.
 8. Explain simplified/educational assumptions and true limitations. A notebook that shows one result is not scientific evidence of superiority or security; compare on independently held-out data when making measured claims.
-9. No forced global refactors, CI rewrites or dependency upgrades merely to modernize notebooks. Keep runnable old examples where possible and document intentional incompatibility/version changes.
+9. Keep changes local to the example. Update the instructions a reader uses if a command, dependency or output changes. Avoid maintaining unused notebook variants.
 
 ## Model, data and security safeguards
 
